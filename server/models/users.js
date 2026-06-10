@@ -1,7 +1,8 @@
 var mongoose = require('mongoose');
 var Schema = mongoose.Schema;
 
-userSchema = new Schema({
+
+const userSchema = new Schema({
     fname: {
         type: String,
         required: true
