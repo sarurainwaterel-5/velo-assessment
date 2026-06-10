@@ -72,3 +72,21 @@ Once you have completed the assessment:
 * Attention to detail
 
 Good luck!
+
+
+## Assessment Updates
+
+### Wallet Integration
+- MetaMask connection
+- Account change handling
+- Error handling
+
+### Responsiveness
+- Mobile support
+- Tablet support
+- Desktop support
+
+### Backend Tests
+- API route tests
+- Error handling tests
+- Request validation tests
