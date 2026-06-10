@@ -267,7 +267,7 @@ useEffect(() => {
     <div className="space-y-16">
     
       {/* Hero Section */}
-      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+      <section className="relative min-h-[520px] md:h-[600px] flex items-center justify-center overflow-hidden px-4">
         <div className="absolute inset-0 overflow-hidden">
           <img
             src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1600&q=80"
@@ -364,7 +364,7 @@ useEffect(() => {
       </section>
 
       {/* Featured Properties */}
-      <section className="container">
+      <section className="container px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold mb-4 text-sapphire-800">Featured Investment Opportunities</h2>
           <p className="text-platinum-600">Curated properties with verified returns and immediate tokenization</p>
@@ -401,7 +401,7 @@ useEffect(() => {
                     <p className="text-sm text-primary-600">{property.price.eth} ETH</p>
                   </div>
                   <div className="text-right">
-                    <p className="text-sm text-platinum-500">ROI</p>
+                   <p className="text-sm text-platinum-500">ROI</p>
                     <p className="font-semibold text-green-600">{property.roi}</p>
                   </div>
                 </div>
@@ -436,7 +436,7 @@ useEffect(() => {
 
       {/* Why Choose Us */}
       <section className="bg-gradient-to-br from-sapphire-50 to-platinum-100 pt-16">
-        <div className="container">
+        <div className="container px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
             <h2 className="text-3xl font-bold mb-4 text-sapphire-800">Why Choose GoldenProp</h2>
             <p className="text-platinum-600">Experience the future of real estate investment</p>
@@ -462,7 +462,7 @@ useEffect(() => {
       </section>
 
  {/* CTA Section */}
-<section className="container">
+<section className="container px-4 sm:px-6 lg:px-8">
   <div className="glass-section bg-gradient-to-br from-primary-600 to-primary-700 p-8 md:p-12 text-white text-center relative overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-transparent"></div>
 
@@ -483,7 +483,7 @@ useEffect(() => {
           Browse Properties
         </Link>
 
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
           <button
             type="button"
             onClick={connectWallet}
@@ -704,3 +704,4 @@ useEffect(() => {
 }
 
 export default Home;
+
