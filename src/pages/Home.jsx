@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from "react";
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FiArrowRight, FiUser, FiClock } from 'react-icons/fi';
@@ -9,6 +9,57 @@ import { FiChevronDown, FiChevronUp } from 'react-icons/fi';
 function Home() {
   const [openSections, setOpenSections] = useState({});
 
+  const [walletAddress, setWalletAddress] = useState("");
+const [walletError, setWalletError] = useState("");
+
+const connectWallet = async () => {
+  setWalletError("");
+
+  if (!window.ethereum) {
+    setWalletError("MetaMask is not installed.");
+    return;
+  }
+
+  try {
+    const accounts = await window.ethereum.request({
+      method: "eth_requestAccounts",
+    });
+
+    if (accounts && accounts.length > 0) {
+      setWalletAddress(accounts[0]);
+    }
+  } catch (error) {
+    if (error.code === 4001) {
+      setWalletError("Wallet connection rejected by user.");
+    } else {
+      setWalletError("Unable to connect wallet. Please try again.");
+    }
+  }
+};
+
+useEffect(() => {
+  if (!window.ethereum) return;
+
+  const handleAccountsChanged = (accounts) => {
+    if (accounts.length === 0) {
+      setWalletAddress("");
+      setWalletError("Wallet disconnected.");
+    } else {
+      setWalletAddress(accounts[0]);
+      setWalletError("");
+    }
+  };
+
+  window.ethereum.on("accountsChanged", handleAccountsChanged);
+
+  return () => {
+    window.ethereum.removeListener(
+      "accountsChanged",
+      handleAccountsChanged
+    );
+  };
+}, []); 
+ 
   const featuredProperties = [
     {
       id: 1,
@@ -194,7 +245,7 @@ function Home() {
           answer: "The GoldenProp Marketplace is our platform that allows GoldenProp community members to buy and sell NFTs among themselves.  It is the equivalent of a secondary market where investors can buy and sell NFTs among themselves. We may also cooperate with other marketplaces to allow anyone to choose their preferred marketplace."
         },
         {
-          question: "I sell or buy NFTs during the month. Who receives the rental income for the current month?",
+         question: "I sell or buy NFTs during the month. Who receives the rental income for the current month?",
           answer: "The rental income is paid to the investor who owns the NFTs on the day the royalties are paid."
         },
         {
@@ -214,6 +265,7 @@ function Home() {
 
   return (
     <div className="space-y-16">
+    
       {/* Hero Section */}
       <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 overflow-hidden">
@@ -409,32 +461,59 @@ function Home() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="container">
-        <div className="glass-section bg-gradient-to-br from-primary-600 to-primary-700 p-8 md:p-12 text-white text-center relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-transparent"></div>
-          <div className="relative">
-            <h2 className="text-3xl font-bold mb-4">Ready to Start Investing?</h2>
-            <p className="text-lg mb-8 max-w-2xl mx-auto text-white/95 drop-shadow-sm">
-              Join thousands of investors already earning passive income through tokenized real estate.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link
-                to="/properties"
-                className="btn-secondary bg-glass-light text-primary-700 hover:bg-white border-white/30"
-              >
-                Browse Properties
-              </Link>
-              <button
-                className="btn bg-gradient-to-r from-primary-700 to-primary-800 hover:from-primary-800 hover:to-primary-900"
-              >
-                <FaWallet className="mr-2" />
-                Connect Wallet
-              </button>
-            </div>
-          </div>
+ {/* CTA Section */}
+<section className="container">
+  <div className="glass-section bg-gradient-to-br from-primary-600 to-primary-700 p-8 md:p-12 text-white text-center relative overflow-hidden">
+    <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-transparent"></div>
+
+    <div className="relative">
+      <h2 className="text-3xl font-bold mb-4">
+        Ready to Start Investing?
+      </h2>
+
+      <p className="text-lg mb-8 max-w-2xl mx-auto text-white/95 drop-shadow-sm">
+        Join thousands of investors already earning passive income through tokenized real estate.
+      </p>
+
+      <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+        <Link
+          to="/properties"
+          className="btn-secondary bg-glass-light text-primary-700 hover:bg-white border-white/30"
+        >
+          Browse Properties
+        </Link>
+
+        <div className="flex flex-col items-center gap-3">
+          <button
+            type="button"
+            onClick={connectWallet}
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-colors"
+          >
+            <FaWallet />
+
+            {walletAddress
+              ? `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`
+              : "Connect Wallet"}
+          </button>
+
+          <div className="mt-4 min-h-[40px]">
+  {walletError && (
+    <div className="inline-block px-4 py-2 rounded-lg bg-red-100 text-red-700 text-sm font-semibold border border-red-300">
+      {walletError}
+    </div>
+  )}
+
+  {walletAddress && (
+    <div className="inline-block px-4 py-2 rounded-lg bg-green-100 text-green-700 text-sm font-semibold border border-green-300">
+      Connected: {walletAddress.slice(0, 6)}...{walletAddress.slice(-4)}
+    </div>
+  )}
+</div>
         </div>
-      </section>
+      </div>
+    </div>
+  </div>
+</section>    
 
       {/* Blog */}
       <div className="container bg-white py-24">
