@@ -37,8 +37,8 @@ const email = require('./routes/email');
 
 // configure app to use bodyParser()
 // this will let us get the data from a POST
-// app.use(bodyParser.urlencoded({ extended: true }));
-// app.use(bodyParser.json());
+ app.use(bodyParser.urlencoded({ extended: true }));
+ app.use(bodyParser.json());
 // use morgan to log requests to the console
 // app.use(morgan('dev'));
 
@@ -62,6 +62,10 @@ app.use('/api/email', email);
 
 const PORT = process.env.PORT || 5001;
 
-server.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+if (require.main === module) {
+  server.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
